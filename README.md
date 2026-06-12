@@ -175,3 +175,5 @@ Delete the Tool Description on `get_payout_info` (switch it back to *Automatic* 
 - **Two "tables" in one tab.** Google Sheets' Insert → Table creates table objects *inside* one sheet tab; n8n reads sheet **tabs**, so it only sees one. Put each dataset on its own tab.
 - **Sheet name vs. content swapped.** n8n binds to a sheet's internal ID, not its name. If you reorganise tabs, re-select the Sheet field so the binding updates.
 - **`503 Service Unavailable`** from Gemini is a temporary capacity issue, not a config error. Enable Retry On Fail and/or use a non-preview model.
+<img width="1913" height="890" alt="image" src="https://github.com/user-attachments/assets/cfaf3061-5cf6-47ec-84ac-c6e03cdb8108" /> 
+

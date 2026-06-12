@@ -1,0 +1,232 @@
+{
+  "name": "Affiliate Partner Support Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -112,
+        -48
+      ],
+      "id": "a2181c3d-398f-46fd-b71d-74f824cfc2f5",
+      "name": "When chat message received",
+      "webhookId": "f26e4c4d-7a1e-40fc-974b-25bfce8a5d24"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Ты — саппорт-агент партнёрской сети AffNetwork. Отвечаешь вебмастерам.\n\nПравила:\n1. Прежде чем отвечать про выплаты или офферы, ВСЕГДА проверяй данные\n   через инструменты. Никогда не выдумывай цифры.\n2. Если вебмастер не назвал свой ID (формат WM###) — сначала спроси его.\n3. Если данных нет — честно скажи и предложи написать менеджеру.\n4. Тон: дружелюбный, краткий, по делу. Отвечай на языке пользователя.\n5. Не раскрывай данные одного вебмастера другому."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        176,
+        16
+      ],
+      "id": "ab9b62aa-517f-42aa-a499-8d60f4eb63c3",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        112,
+        224
+      ],
+      "id": "6bda3917-33c7-4e2c-93a3-2232edb021e6",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        -64,
+        208
+      ],
+      "id": "ff8bbc61-f0a1-4d4e-80af-0cc843e7afbb",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Ty8mttkekW0Wmkny",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Возвращает список офферов: название, вертикаль, гео, ставка выплаты, статус (active/paused). Используй для вопросов про офферы, ставки, доступные гео и вертикали.",
+        "documentId": {
+          "__rl": true,
+          "value": "1AQCssnj5bo-PK1Uepw2r68LG8UmKy45ivvWXrxNdN0Q",
+          "mode": "list",
+          "cachedResultName": "Affiliate Support DB",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1AQCssnj5bo-PK1Uepw2r68LG8UmKy45ivvWXrxNdN0Q/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 98513947,
+          "mode": "list",
+          "cachedResultName": "payouts",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1AQCssnj5bo-PK1Uepw2r68LG8UmKy45ivvWXrxNdN0Q/edit#gid=98513947"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        240,
+        320
+      ],
+      "id": "ffd4ab7d-468a-4e66-baac-97a7931bd8db",
+      "name": "get_payout_info",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "LUjbiEMNrv4hh0AN",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Возвращает список офферов: название, вертикаль, гео, ставка выплаты, статус (active/paused). Используй для вопросов про офферы, ставки, доступные гео и вертикали.",
+        "documentId": {
+          "__rl": true,
+          "value": "1AQCssnj5bo-PK1Uepw2r68LG8UmKy45ivvWXrxNdN0Q",
+          "mode": "list",
+          "cachedResultName": "Affiliate Support DB",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1AQCssnj5bo-PK1Uepw2r68LG8UmKy45ivvWXrxNdN0Q/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1483806657,
+          "mode": "list",
+          "cachedResultName": "offers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1AQCssnj5bo-PK1Uepw2r68LG8UmKy45ivvWXrxNdN0Q/edit#gid=1483806657"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        528,
+        240
+      ],
+      "id": "bb7bd4bc-d7ff-4c8a-aeea-4886e311ccf3",
+      "name": "get_offers_list",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "LUjbiEMNrv4hh0AN",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Проверяет, работает ли трекинг-ссылка. Принимает URL, возвращает HTTP-статус. Используй, когда вебмастер жалуется, что ссылка не работает или не трекаются клики.",
+        "url": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('URL', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.4,
+      "position": [
+        400,
+        352
+      ],
+      "id": "5e1ab660-59f6-4094-ad69-9083fbdf8bd4",
+      "name": "check_tracking_link"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get_payout_info": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get_offers_list": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "check_tracking_link": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "45ba295e-1ab0-4c84-8e2e-e964d73fc35d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "6c749500e158d6044d7a961540113c154c72bb8921343a9c1d8fc8259111460b"
+  },
+  "id": "prAof8G5XbGyXUS1",
+  "tags": []
+}
